@@ -30,55 +30,55 @@ const formatDate = (date: Date) => date.toISOString().slice(0, 10);
   publishedTime={post.data.created}
   modifiedTime={post.data.updated ?? post.data.created}
 >
-  <article class="prose">
+  <article>
     <header class="post-header">
-      <h1>{post.data.title}</h1>
-      <div class="post-meta">
-        <time datetime={post.data.created.toISOString()}>
-          {formatDate(post.data.created)}
-        </time>
-        {post.data.updated &&
-          formatDate(post.data.updated) !== formatDate(post.data.created) && (
-            <span> · 更新于 {formatDate(post.data.updated)}</span>
-          )}
-      </div>
+      <h1 class="post-title">{post.data.title}</h1>
+      <time class="post-date" datetime={formatDate(post.data.created)}>创建：{formatDate(post.data.created)}</time>
+      {post.data.updated && (
+        <time class="post-updated" datetime={formatDate(post.data.updated)}>更新：{formatDate(post.data.updated)}</time>
+      )}
     </header>
 
-    <Content />
-  </article>
+    <div class="post-content">
+      <Content />
+    </div>
 
-  {(prev || next) && (
     <nav class="post-nav" aria-label="文章导航">
-      <div>
-        {prev && (
-          <a href={postPath(prev.id)}>← {prev.data.title}</a>
-        )}
-      </div>
-      <div>
-        {next && (
-          <a href={postPath(next.id)}>{next.data.title} →</a>
-        )}
-      </div>
+      {prev && (
+        <a href={postPath(prev.id)} class="prev">
+          <span class="label">上一篇</span>
+          <span class="title">{prev.data.title}</span>
+        </a>
+      )}
+      {next && (
+        <a href={postPath(next.id)} class="next">
+          <span class="label">下一篇</span>
+          <span class="title">{next.data.title}</span>
+        </a>
+      )}
     </nav>
-  )}
 
-  <section class="post-comments" aria-label="评论">
-    <script
-      is:inline
-      src="https://giscus.app/client.js"
-      data-repo="forkicksinuk/personal"
-      data-repo-id="R_kgDOQxs_ug"
-      data-category="Announcements"
-      data-category-id="DIC_kwDOQxs_us4C0ua4"
-      data-mapping="pathname"
-      data-strict="0"
-      data-reactions-enabled="1"
-      data-emit-metadata="0"
-      data-input-position="bottom"
-      data-theme="preferred_color_scheme"
-      data-lang="zh-CN"
-      crossorigin="anonymous"
-      async
-    ></script>
-  </section>
+    <a href="/" class="back-home">&larr; 返回首页</a>
+
+    <section class="comments">
+      <h3 class="comments-title">评论</h3>
+      <script
+        is:inline
+        src="https://giscus.app/client.js"
+        data-repo="forkicksinuk/personal"
+        data-repo-id="R_kgDOQxs_ug"
+        data-category="Announcements"
+        data-category-id="DIC_kwDOQxs_us4C0ua4"
+        data-mapping="pathname"
+        data-strict="0"
+        data-reactions-enabled="1"
+        data-emit-metadata="0"
+        data-input-position="bottom"
+        data-theme="preferred_color_scheme"
+        data-lang="zh-CN"
+        crossorigin="anonymous"
+        async
+      ></script>
+    </section>
+  </article>
 </Layout>

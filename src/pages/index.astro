@@ -8,16 +8,19 @@ const formatDate = (date: Date) => date.toISOString().slice(0, 10);
 ---
 
 <Layout>
-  <ul class="post-list">
-    {posts.map((post) => (
-      <li class="post-item">
-        <a href={postPath(post.id)} class="post-link">
-          <span class="post-title">{post.data.title}</span>
-          <time class="post-date" datetime={post.data.created.toISOString()}>
-            {formatDate(post.data.created)}
-          </time>
-        </a>
-      </li>
-    ))}
-  </ul>
+  <main>
+    <ul class="post-list">
+      {posts.map((post) => (
+        <li class="post-item">
+          <a href={postPath(post.id)}>
+            <h2 class="post-title">{post.data.title}</h2>
+            <time class="post-date" datetime={formatDate(post.data.created)}>创建：{formatDate(post.data.created)}</time>
+            {post.data.updated && (
+              <time class="post-updated" datetime={formatDate(post.data.updated)}>更新：{formatDate(post.data.updated)}</time>
+            )}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </main>
 </Layout>

@@ -1,4 +1,4 @@
-# skyler-blog
+# forkicks
 
 [forkicks.fun](https://forkicks.fun) 是用 [Astro](https://astro.build/) 构建的静态博客，支持 Markdown、MDX、KaTeX 公式和代码高亮。
 

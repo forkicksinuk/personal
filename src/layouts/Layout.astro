@@ -1,6 +1,4 @@
 ---
-import '../styles/global.css';
-
 interface Props {
   title?: string;
   description?: string;
@@ -10,8 +8,8 @@ interface Props {
   modifiedTime?: Date;
 }
 
-const SITE_NAME = 'skyler';
-const DEFAULT_DESC = "skyler's personal blog";
+const SITE_NAME = 'forkicks';
+const DEFAULT_DESC = `${SITE_NAME}'s personal blog`;
 
 const {
   title,
@@ -34,6 +32,7 @@ const canonicalURL = new URL(canonicalPath, Astro.site);
     <title>{pageTitle}</title>
     <meta name="description" content={description} />
     <link rel="icon" href="/favicon.ico?v=2" sizes="16x16 32x32 48x48" />
+    <link rel="stylesheet" href="/assets/css/main.css" />
     <link rel="canonical" href={canonicalURL} />
     <link rel="sitemap" href="/sitemap-index.xml" />
 
@@ -55,11 +54,11 @@ const canonicalURL = new URL(canonicalPath, Astro.site);
     <meta name="twitter:description" content={description} />
   </head>
   <body>
-    <header class="site-header">
-      <a class="site-title" href="/">{SITE_NAME}</a>
-    </header>
-    <main class="container">
+    <div class="container">
+      <header>
+        <h1><a href="/">{SITE_NAME}</a></h1>
+      </header>
       <slot />
-    </main>
+    </div>
   </body>
 </html>

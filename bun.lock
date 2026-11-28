@@ -3,7 +3,7 @@
   "configVersion": 1,
   "workspaces": {
     "": {
-      "name": "skyler-blog",
+      "name": "forkicks-blog",
       "dependencies": {
         "@astrojs/mdx": "^4.2.0",
         "@astrojs/sitemap": "^3.3.0",
