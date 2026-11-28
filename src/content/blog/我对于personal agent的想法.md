@@ -1,7 +1,10 @@
 ---
+title: 我对于 personal agent 的想法
+description: 关于 personal agent 核心能力的四点思考：上下文、低输入、直接交付与主动推送。
 created: 2026-11-28
 updated: 2026-11-28
 ---
+
 1. 拥有你的全部上下文，越多越好
 
 2. 尽可能少地需要用户主动输入信息

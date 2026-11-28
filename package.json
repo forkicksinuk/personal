@@ -1,16 +1,19 @@
 {
   "name": "skyler-blog",
   "type": "module",
+  "version": "1.0.0",
   "private": true,
   "scripts": {
-    "build": "bun src/build.js",
-    "dev": "bun src/build.js && bunx serve dist"
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
   },
   "dependencies": {
-    "ejs": "^3.1.10",
-    "highlight.js": "^11.11.1",
+    "@astrojs/mdx": "^4.2.0",
+    "@astrojs/sitemap": "^3.3.0",
+    "astro": "^5.16.0",
     "katex": "^0.16.27",
-    "marked": "^17.0.1",
-    "marked-highlight": "^2.2.3"
+    "rehype-katex": "^7.0.1",
+    "remark-math": "^6.0.0"
   }
 }

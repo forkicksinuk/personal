@@ -1,0 +1,23 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { getPosts, postPath } from '../lib/posts';
+
+const posts = await getPosts();
+
+const formatDate = (date: Date) => date.toISOString().slice(0, 10);
+---
+
+<Layout>
+  <ul class="post-list">
+    {posts.map((post) => (
+      <li class="post-item">
+        <a href={postPath(post.id)} class="post-link">
+          <span class="post-title">{post.data.title}</span>
+          <time class="post-date" datetime={post.data.created.toISOString()}>
+            {formatDate(post.data.created)}
+          </time>
+        </a>
+      </li>
+    ))}
+  </ul>
+</Layout>

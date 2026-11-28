@@ -1,16 +1,11 @@
-# Dependencies
-node_modules/
-
-# Build output
 dist/
-
-# IDE
+.astro/
+node_modules/
+.claude/
 .vscode/
 .idea/
-
-# OS
 .DS_Store
 Thumbs.db
-
-# Logs
 *.log
+.env
+.env.*
