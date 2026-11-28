@@ -247,6 +247,8 @@ function build() {
   // Copy CSS
   copyCss();
 
+  fs.copyFileSync("./src/favicon.ico", path.join(DIST_DIR, "favicon.ico"));
+
   // Copy KaTeX
   copyKatex();
 
